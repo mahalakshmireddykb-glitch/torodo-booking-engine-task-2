@@ -18,12 +18,17 @@ async function loadSpecialDates() {
 export async function priceFor(pitch, date, hour) {
   const table = BASE_PAISE[pitch.sport];
   let price = table.offPeak;
-  if (hour > 17) price = table.peak;
+  if (hour >= 17) price = table.peak;
   if (hour >= 23) price = table.late;
 
   const special = await loadSpecialDates();
-  const day = new Date(date).getDay(); // 0 = Sunday ... 6 = Saturday
-  if (day === 0 || day === 6 || special.dates.includes(date)) {
+
+  const day = new Date(date + 'T00:00:00Z').getUTCDay();
+
+  const isWeekend = day === 0 || day === 6;
+  const isSpecialDate = special.dates.some(item => item.date === date);
+
+  if (isWeekend || isSpecialDate) {
     price += special.surchargePaise;
   }
   return price;
