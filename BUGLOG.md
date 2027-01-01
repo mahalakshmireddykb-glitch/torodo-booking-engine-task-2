@@ -1,4 +1,6 @@
-# Bug log
+# Task 2: Booking Engine Bug Fixes
+
+## Bug log
 
 | # | Complaint(s) | Symptom (what people saw) | Root cause (file, function, why it was wrong) | Fix | Test that proves it |
 | --- | --- | --- | --- | --- | --- |
