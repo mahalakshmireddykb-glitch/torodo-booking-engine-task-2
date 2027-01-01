@@ -1,4 +1,4 @@
-# Task 2: Booking Engine Bug Fixes
+﻿# Task 2: Booking Engine Bug Fixes
 
 ## Bug log
 
@@ -44,11 +44,18 @@ The proof-day summary was generated successfully and is subject to reviewer veri
 
 ## Test results
 
-- Total tests: 44
-- Passed: 44
-- Failed: 0
-- Additional tests: 5
-- Pass percentage: 100%
+| Metric | Before fixes | After fixes |
+| --- | --- | --- |
+| Total tests | 39 | 44 |
+| Passed | 22 | 44 |
+| Failed | 17 | 0 |
+| Pass percentage | 56.41% | 100% |
+
+- Original test failures resolved: 17
+- Additional regression tests: 5
+- New test failures: 0
+
+The initial results were verified by running npm test on a fresh, unmodified copy of the starter project.
 
 ## One thing I learned
 
